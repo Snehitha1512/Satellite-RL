@@ -1,3 +1,14 @@
+---
+
+title: Satellite RL
+emoji: 🛰️
+colorFrom: blue
+colorTo: purple
+sdk: docker
+app_file: dqn_train.py
+pinned: false
+-------------
+
 Project Overview:
 This project is to stimulate a real-world space scenerio of a satellite moving to avoid collision with moving debris in its orbit. Our goal is to train an AI agent that can learn how to navigate safely while also focusing of minimisation of fuel usage. This project implements Reinforcement Learning instead of traditional manual rules where the AI agent automatically learns through trial and error using the interaction with the stipulated environment.
 This project is deployed using Docker on Hugging Face Spaces for reproducible execution.
