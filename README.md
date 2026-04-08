@@ -5,9 +5,14 @@ emoji: 🛰️
 colorFrom: blue
 colorTo: purple
 sdk: docker
-app_file: dqn_train.py
+app_file: app.py
 pinned: false
 -------------
+
+# 🛰️ Satellite Collision Avoidance using Reinforcement Learning
+
+This project simulates a real-world space scenario where a satellite must avoid collisions with moving debris in orbit using reinforcement learning.
+
 
 Project Overview:
 This project is to stimulate a real-world space scenerio of a satellite moving to avoid collision with moving debris in its orbit. Our goal is to train an AI agent that can learn how to navigate safely while also focusing of minimisation of fuel usage. This project implements Reinforcement Learning instead of traditional manual rules where the AI agent automatically learns through trial and error using the interaction with the stipulated environment.
