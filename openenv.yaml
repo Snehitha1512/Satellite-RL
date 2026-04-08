@@ -1,0 +1,20 @@
+name: satellite-avoidance-env
+version: 1.0
+
+observation:
+  sat_pos: list
+  sat_vel: list
+  debris_pos: list
+  distance_min: float
+  fuel: float
+
+action:
+  thrust_x: float
+  thrust_y: float
+
+reward: continuous
+
+tasks:
+  - easy
+  - medium
+  - hard
