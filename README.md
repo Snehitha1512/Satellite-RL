@@ -7,7 +7,7 @@ colorTo: purple
 sdk: docker
 app_file: app.py
 pinned: false
--------------
+---
 
 # 🛰️ Satellite Collision Avoidance using Reinforcement Learning
 
