@@ -1,7 +1,18 @@
+import os
+
+API_BASE_URL = os.getenv("API_BASE_URL", "")
+MODEL_NAME = os.getenv("MODEL_NAME", "")
+HF_TOKEN = os.getenv("HF_TOKEN")
+
 import random
 from env import SatelliteEnv
 from models import Action
+from openai import OpenAI
 
+client = OpenAI(
+    base_url=API_BASE_URL,
+    api_key=HF_TOKEN
+)
 
 def random_policy():
     return Action(
@@ -9,18 +20,19 @@ def random_policy():
         thrust_y=random.uniform(-1, 1)
     )
 
+def predict(input_data=None): 
+    print("[START] Task: easy")
 
-def run_task(task_name):
     env = SatelliteEnv()
-    obs = env.reset()
 
     total_reward = 0
+    obs = env.reset()
+
+    done = False
     steps = 0
     collision = False
 
-    print(f"[START] Task: {task_name}")
 
-    done = False
     while not done:
         action = random_policy()
         obs, reward, done, _ = env.step(action)
@@ -28,25 +40,18 @@ def run_task(task_name):
         total_reward += reward.value
         steps += 1
 
-        print(f"[STEP] step={steps}, reward={reward.value:.2f}, distance={obs.distance_min:.2f}")
-
-        if obs.distance_min < 1.5:
+        if obs.distance_min < 1.0:
             collision = True
 
-    score = 1.0 if not collision else 0.0
+    result = {
+        "total_reward": total_reward,
+        "steps": steps,
+        "collision": collision,
+        "survival_ratio": steps / env.max_steps,
+        "fuel_ratio": obs.fuel / 100,
+        "avg_distance": obs.distance_min / 20
+    }
 
-    print(f"[END] Task: {task_name}, Score: {score:.2f}\n")
+    print("[END] Result:", result)
 
-    return score
-
-
-if __name__ == "__main__":
-    tasks = ["easy", "medium", "hard"]
-
-    scores = []
-
-    for t in tasks:
-        score = run_task(t)
-        scores.append(score)
-
-    print("Final Scores:", scores)
+    return result

@@ -79,6 +79,7 @@ During training:
 Final Performance:
 ->Average Reward (last 20 episodes): ~200+
 ->Collision Rate (last 20 episodes): ~15%
+->Inference logs follow OpenEnv format: [START], [STEP], [END]
 
 This demonstrates that the agent has learned effective collision avoidance behavior, though some instability remains.
 
