@@ -5,4 +5,4 @@ COPY . .
 
 RUN pip install -r requirements.txt
 
-CMD ["python", "inference.py"]
+CMD ["python", "inference:app","--host","0.0.0.0","--port","7860"]

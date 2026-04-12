@@ -8,6 +8,36 @@ import random
 from env import SatelliteEnv
 from models import Action
 from openai import OpenAI
+from fastapi import FastAPI
+from env import SatelliteEnv
+from models import Action
+
+app = FastAPI()
+
+env = SatelliteEnv()
+
+
+@app.post("/reset")
+def reset():
+    obs = env.reset()
+    return {"state": obs.dict()}
+
+
+@app.post("/step")
+def step(action: dict):
+    act = Action(**action)
+    obs, reward, done, _ = env.step(act)
+
+    return {
+        "state": obs.dict(),
+        "reward": reward.value,
+        "done": done
+    }
+
+
+@app.get("/state")
+def state():
+    return {"state": env.get_state().dict()}
 
 client = OpenAI(
     base_url=API_BASE_URL,
