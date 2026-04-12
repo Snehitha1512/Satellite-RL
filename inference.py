@@ -36,7 +36,7 @@ def step(action: dict):
 
 @app.get("/state")
 def state():
-    return {"state": vars(env.get_obs())}
+    return {"state": vars(obs)}
 
 client = OpenAI(
     base_url=API_BASE_URL,
@@ -49,38 +49,3 @@ def random_policy():
         thrust_y=random.uniform(-1, 1)
     )
 
-def predict(input_data=None): 
-    print("[START] Task: easy")
-
-    env = SatelliteEnv()
-
-    total_reward = 0
-    obs = env.reset()
-
-    done = False
-    steps = 0
-    collision = False
-
-
-    while not done:
-        action = random_policy()
-        obs, reward, done, _ = env.step(action)
-
-        total_reward += reward.value
-        steps += 1
-
-        if obs.distance_min < 1.0:
-            collision = True
-
-    result = {
-        "total_reward": total_reward,
-        "steps": steps,
-        "collision": collision,
-        "survival_ratio": steps / env.max_steps,
-        "fuel_ratio": obs.fuel / 100,
-        "avg_distance": obs.distance_min / 20
-    }
-
-    print("[END] Result:", result)
-
-    return result
