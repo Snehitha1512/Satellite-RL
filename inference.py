@@ -10,7 +10,6 @@ from models import Action
 from openai import OpenAI
 from fastapi import FastAPI
 from env import SatelliteEnv
-from models import Action
 
 app = FastAPI()
 
@@ -20,7 +19,7 @@ env = SatelliteEnv()
 @app.post("/reset")
 def reset():
     obs = env.reset()
-    return {"state": obs.dict()}
+    return {"state": vars(obs)}
 
 
 @app.post("/step")
@@ -29,7 +28,7 @@ def step(action: dict):
     obs, reward, done, _ = env.step(act)
 
     return {
-        "state": obs.dict(),
+        "state": vars(obs),
         "reward": reward.value,
         "done": done
     }
@@ -37,7 +36,7 @@ def step(action: dict):
 
 @app.get("/state")
 def state():
-    return {"state": env.get_state().dict()}
+    return {"state": vars(env.get_state())}
 
 client = OpenAI(
     base_url=API_BASE_URL,
