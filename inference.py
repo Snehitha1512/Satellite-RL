@@ -1,3 +1,9 @@
+import os
+
+API_BASE_URL = os.getenv("API_BASE_URL", "")
+MODEL_NAME = os.getenv("MODEL_NAME", "")
+HF_TOKEN = os.getenv("HF_TOKEN")
+
 import random
 from env import SatelliteEnv
 from models import Action
@@ -8,7 +14,10 @@ def random_policy():
         thrust_y=random.uniform(-1, 1)
     )
 
-def run():
+def predict(input_data=None):   
+
+    print("[START] Task: easy")
+
     env = SatelliteEnv()
 
     total_reward = 0
@@ -37,7 +46,6 @@ def run():
         "avg_distance": obs.distance_min / 20
     }
 
-    print("Baseline Result:", result)
+    print("[END] Result:", result)
 
-if __name__ == "__main__":
-    run()
+    return result
