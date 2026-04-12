@@ -36,6 +36,7 @@ def step(action: dict):
 
 @app.get("/state")
 def state():
+    obs=env._get_obs()
     return {"state": vars(obs)}
 
 client = OpenAI(
